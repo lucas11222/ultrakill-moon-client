@@ -69,6 +69,11 @@ public class ThornModule : SystemModule {
     public Setting<bool> MenuButtonPositionForceConfiggyNicePosition { get; }
 
     /// <summary>
+    /// silly name on the top
+    /// </summary>
+    public Setting<bool> SillyName { get; }
+
+    /// <summary>
     /// Whether to use snapping for HUD widgets
     /// </summary>
     public Setting<bool> SnapEnabled;
@@ -166,7 +171,13 @@ public class ThornModule : SystemModule {
             "Tries to move the Configgy button on the pause menu a bit so it has proper spacing",
             false, uiGroup
         );
+        SillyName = CreateSetting(
+            "sillyName", "silly name",
+            "silly name on the  (buggy)",
+            false, uiGroup
+        );
         MenuButtonPositionForceConfiggyNicePosition.OnChanged += PauseMenuButton.UpdateAppearance;
+        SillyName.OnChanged += ClickGUI.ChangeName;
         CreateHeader("uiHud", "HUD", "", parent: uiGroup);
         CreateHeader("uiHud", "Snapping", "", HeaderType.H2, parent: uiGroup);
         SnapEnabled = CreateSetting("snapEnabled", "Enable",

@@ -44,6 +44,7 @@ public class ClickGUI : SystemModule {
     private GameObject? _hudPage;
     private GameObject? _settingsPage;
     private GameObject? _profilesPage;
+    private Material? _mainMaterial;
     private readonly Stack<GameObject> _panelStack = new();
     private GameObject? _tooltip;
     private GameObject? _tabBarButtonRow;
@@ -71,12 +72,16 @@ public class ClickGUI : SystemModule {
         var searchPrefab = AssetManager.Get<GameObject>(BundleKey, "SearchWindow");
         var profilesPrefab = AssetManager.Get<GameObject>(BundleKey, "ProfileWindow");
 
+
         // Make the canvas
         _canvas = Object.Instantiate(basePrefab);
         if (_canvas == null) return false;
         _canvas.hideFlags = HideFlags.DontSave;
         Object.DontDestroyOnLoad(_canvas);
         _canvas.SetActive(true); // For size updates to happen... will disable later down below, at least I think this should work
+
+        // configure materials
+        _mainMaterial = AssetManager.Get<Material>(BundleKey, "MoonDefaultTextureMain");
 
         // Tab bar
         _tabBar = Object.Instantiate(tabBarPrefab, _canvas.transform);
@@ -163,6 +168,9 @@ public class ClickGUI : SystemModule {
 
         _tabBarButtonRow?.UnfuckLayoutHack();
 
+        // Change el thingy
+        UpdateMaterials();
+
         // Tooltip
         _tooltip = Object.Instantiate(tooltipPrefab, _canvas.transform);
         _tooltip.SetActive(false);
@@ -209,6 +217,8 @@ public class ClickGUI : SystemModule {
         // Hooks
         ThornModule.Instance!.Accent.OnChanged += UpdateTabsAppearance;
         ThornModule.Instance!.Accent.OnEffectiveValueChanged += UpdateTabsAppearance;
+        ThornModule.Instance!.Accent.OnChanged += UpdateMaterials;
+        ThornModule.Instance!.Accent.OnEffectiveValueChanged += UpdateMaterials;
 
         // Initial updates
         PerformInitialFocus();
@@ -219,6 +229,8 @@ public class ClickGUI : SystemModule {
         // Unhooks
         ThornModule.Instance!.Accent.OnChanged -= UpdateTabsAppearance;
         ThornModule.Instance!.Accent.OnEffectiveValueChanged -= UpdateTabsAppearance;
+        ThornModule.Instance!.Accent.OnChanged -= UpdateMaterials;
+        ThornModule.Instance!.Accent.OnEffectiveValueChanged -= UpdateMaterials;
 
         // Hide
         if (_canvas == null) return;
@@ -331,6 +343,11 @@ public class ClickGUI : SystemModule {
             img.color = targetColor;
             txt.GetComponent<TextMeshProUGUI>().color = targetTextColor;
         }
+    }
+
+    private static void UpdateMaterials() {
+        Color targetColor = ThornModule.Instance!.Accent.Value.GetCurrentColor();
+        Instance?._mainMaterial?.color = targetColor;
     }
 
     private void PerformInitialFocus() {
@@ -454,6 +471,19 @@ public class ClickGUI : SystemModule {
         SurrenderTooltipText("", true);
     }
 
+    /// <summary>
+    /// Changes name bcs why not
+    /// </summary>
+    /// <param name="config">The configurable</param>
+    public static void ChangeName() {
+        bool sillyName = ThornModule.Instance?.SillyName.Value ?? false;
+
+        if (!sillyName || Instance?._tabBar == null) return;
+
+        var name = Instance._tabBar.FindRecursive("InfoRow/InfoCol/Name");
+        name?.GetComponent<TMP_Text>().text = "moon :3";
+    }
+
     private static GameObject? CreateConfigPanel(Configurable config) {
         if (AssetManager.Get<GameObject>(ClickGUI.BundleKey, "ModuleCategory") == null) return null;
 
@@ -469,4 +499,5 @@ public class ClickGUI : SystemModule {
 
         return configurableObj;
     }
+
 }

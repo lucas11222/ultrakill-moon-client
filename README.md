@@ -1,4 +1,7 @@
-## Thorn - Utility mod for ULTRAKILL
+## Moon - Utility mod for ULTRAKILL
+
+## Why does this fork even exist?
+### TLDR: Keep Thorn alive (going to write an better one after)
 
 ### Customize to your ❤️'s content
 
@@ -27,6 +30,7 @@ Classes and methods are also fully XML-documented.
 
 - Thank you [eternalUnion](https://github.com/eternalUnion) for showing how to handle keybind listening and other configuration-related stuff in [PluginConfigurator](https://github.com/eternalUnion/UKPluginConfigurator)
 - Thank you [wafflethings](https://github.com/wafflethings) for inspiration and many implementation details from [UltraTweaker](https://github.com/wafflethings/UltraTweaker)
+- Original mod by: end_4
 
 ## License
 

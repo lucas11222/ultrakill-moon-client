@@ -20,9 +20,10 @@ public class Plugin : BaseUnityPlugin {
 
     public static string workingPath = Assembly.GetExecutingAssembly().Location;
     public static string workingDir = Path.GetDirectoryName(workingPath);
+    // compatiblity for thorn
     public const string PluginGUID = "com.github.end-4.thornClient";
-    public const string PluginName = "Thorn";
-    public const string PluginVersion = "0.5.0";
+    public const string PluginName = "Moon";
+    public const string PluginVersion = "0.5.1";
     public static string PluginIconPath = Path.Combine(workingDir, "icon.png");
 
     public static Harmony HarmonyInstance;
@@ -45,7 +46,7 @@ public class Plugin : BaseUnityPlugin {
         HarmonyInstance.PatchAll(typeof(OptionsManagerPatches));
         HarmonyInstance.PatchAll(typeof(CheatsManagerPatches));
         HarmonyInstance.PatchAll(typeof(StatsManagerPatches));
-        Log.LogInfo($"Thorn is loaded");
+        Log.LogInfo($"Moon is loaded");
     }
 
     private void Update() {
@@ -57,9 +58,9 @@ public class Plugin : BaseUnityPlugin {
                 try {
                     module.OnUpdate();
                 } catch (Exception e) {
-                    NotificationSystem.NotifySend($"Thorn > {module.Name}",
+                    NotificationSystem.NotifySend($"Moon > {module.Name}",
                         $"Error in Update loop of {module.Name}, disabling to prevent further issues. Check BepInEx logs for further details.",
-                        appName: "Thorn", iconFilePath: PluginIconPath);
+                        appName: "Moon", iconFilePath: PluginIconPath);
                     Log.LogError(
                         $"Error in module '{module.Name}' during Update! Disabling to prevent log spam");
                     Log.LogError(e);
@@ -78,9 +79,9 @@ public class Plugin : BaseUnityPlugin {
                 try {
                     module.OnFixedUpdate();
                 } catch (Exception e) {
-                    NotificationSystem.NotifySend($"Thorn > {module.Name}",
+                    NotificationSystem.NotifySend($"Moon > {module.Name}",
                         $"Error in FixedUpdate loop of {module.Name}, disabling to prevent further issues. Check BepInEx logs for further details.",
-                        appName: "Thorn", iconFilePath: PluginIconPath);
+                        appName: "Moon", iconFilePath: PluginIconPath);
                     Log.LogError(
                         $"Error in module '{module.Name}' during FixedUpdate! Disabling to prevent log spam");
                     Log.LogError(e);
